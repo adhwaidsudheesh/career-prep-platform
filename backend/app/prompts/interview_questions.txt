@@ -1,0 +1,3 @@
+Generate role-specific interview questions based on the JD, resume evidence, missing skills, candidate projects, and required technologies.
+Include category, difficulty, why the interviewer asks, concepts to study, and expected answer points.
+Do not provide long final answers unless explicitly requested by the user.

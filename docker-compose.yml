@@ -1,0 +1,23 @@
+services:
+  backend:
+    build: ./backend
+    env_file:
+      - .env
+    environment:
+      APP_ENV: development
+      DATABASE_URL: ${DATABASE_URL:-sqlite:///./career_platform.db}
+      ENABLE_CODE_RUNNER: ${ENABLE_CODE_RUNNER:-false}
+    ports:
+      - "8000:8000"
+    volumes:
+      - backend_data:/app/data
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+
+volumes:
+  backend_data:

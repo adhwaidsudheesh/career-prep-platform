@@ -1,0 +1,404 @@
+[
+  {
+    "slug": "shift-ledger-balance",
+    "title": "Daily Ledger Running Balance",
+    "difficulty": "easy",
+    "language": "python",
+    "topics": ["arrays", "prefix-sum", "python"],
+    "company_tag": "Arrays & Prefix Sum (topic style)",
+    "statement": "A small tea stall records signed daily net changes in rupees as space-separated integers. Given the list of daily changes, output the lowest running balance reached at the end of any day (starting from balance 0 before day 1). Print 0 if the balance never drops below 0.",
+    "constraints": "1 <= n <= 100000; each change is between -10^6 and 10^6.",
+    "examples": [
+      {"input": "3 -5 2 4 -1\n", "output": "-2\n", "explanation": "Running balances: 3, -2, 0, 4, 3. Minimum (including start 0) is -2."},
+      {"input": "4 2 1\n", "output": "0\n", "explanation": "Running balance never goes below starting balance 0."}
+    ],
+    "starter_code": "import sys\n\ndef solve(nums: list[int]) -> int:\n    # Return the lowest running balance starting from 0\n    pass\n\nif __name__ == '__main__':\n    data = sys.stdin.read().strip().split()\n    nums = [int(x) for x in data]\n    print(solve(nums))\n",
+    "tests": {
+      "sample": [
+        {"input": "3 -5 2 4 -1\n", "expected": "-2"},
+        {"input": "4 2 1\n", "expected": "0"}
+      ],
+      "hidden": [
+        {"input": "-10\n", "expected": "-10"},
+        {"input": "5 -5 5 -12 3\n", "expected": "-7"},
+        {"input": "0 0 0\n", "expected": "0"},
+        {"input": "100 -30 -80 50 -20\n", "expected": "-10"}
+      ]
+    }
+  },
+  {
+    "slug": "normalize-badge-code",
+    "title": "Badge Code Mirror Check",
+    "difficulty": "easy",
+    "language": "python",
+    "topics": ["strings", "two-pointers", "python"],
+    "company_tag": "Strings & Two Pointers (topic style)",
+    "statement": "Read a single line representing a badge code. Ignoring case and any non-alphanumeric characters (spaces, hyphens, colons), print YES if the cleaned code reads the same forward and backward, otherwise print NO.",
+    "constraints": "1 <= len(line) <= 200000.",
+    "examples": [
+      {"input": "A1-b:1a\n", "output": "YES\n", "explanation": "Cleaned string is 'a1b1a', which is a palindrome."},
+      {"input": "Ops-42\n", "output": "NO\n", "explanation": "Cleaned string is 'ops42', not a palindrome."}
+    ],
+    "starter_code": "import sys\n\ndef solve(text: str) -> str:\n    # Return 'YES' or 'NO'\n    pass\n\nif __name__ == '__main__':\n    line = sys.stdin.read().splitlines()[0] if sys.stdin.readable() else ''\n    print(solve(line))\n",
+    "tests": {
+      "sample": [
+        {"input": "A1-b:1a\n", "expected": "YES"},
+        {"input": "Ops-42\n", "expected": "NO"}
+      ],
+      "hidden": [
+        {"input": "!!!\n", "expected": "YES"},
+        {"input": "123 321\n", "expected": "YES"},
+        {"input": "Race Car!\n", "expected": "YES"},
+        {"input": "Open AI 2026\n", "expected": "NO"}
+      ]
+    }
+  },
+  {
+    "slug": "first-unique-event",
+    "title": "First Non-Repeating Event Tag",
+    "difficulty": "easy",
+    "language": "python",
+    "topics": ["hash-maps", "strings", "python"],
+    "company_tag": "Hash Maps (topic style)",
+    "statement": "A service emits a sequence of space-separated event tags on one line. Print the first event tag (left to right) that appears exactly once in the entire line. If every tag repeats, print NONE.",
+    "constraints": "1 <= number of tags <= 100000.",
+    "examples": [
+      {"input": "login pay login retry pay logout\n", "output": "retry\n", "explanation": "'retry' appears once and comes before 'logout'."},
+      {"input": "a b a b\n", "output": "NONE\n", "explanation": "Every tag appears twice."}
+    ],
+    "starter_code": "import sys\nfrom collections import Counter\n\ndef solve(tags: list[str]) -> str:\n    # Return first unique tag or 'NONE'\n    pass\n\nif __name__ == '__main__':\n    tags = sys.stdin.read().strip().split()\n    print(solve(tags))\n",
+    "tests": {
+      "sample": [
+        {"input": "login pay login retry pay logout\n", "expected": "retry"},
+        {"input": "a b a b\n", "expected": "NONE"}
+      ],
+      "hidden": [
+        {"input": "solo\n", "expected": "solo"},
+        {"input": "x x y z z y w\n", "expected": "w"},
+        {"input": "ping ping ping\n", "expected": "NONE"}
+      ]
+    }
+  },
+  {
+    "slug": "pair-budget-match",
+    "title": "Exact Pair Budget Match",
+    "difficulty": "easy",
+    "language": "python",
+    "topics": ["hash-maps", "arrays", "python"],
+    "company_tag": "Hash Maps (topic style)",
+    "statement": "Input has two lines: line 1 is a target budget B, and line 2 contains space-separated item prices. Determine whether two distinct items sum to exactly B. If found, print their 0-based indices sorted ascending separated by a space (prefer the pair with the smallest second index). Otherwise print -1.",
+    "constraints": "2 <= n <= 100000; prices and B are integers.",
+    "examples": [
+      {"input": "9\n2 7 11 15\n", "output": "0 1\n", "explanation": "prices[0] + prices[1] = 2 + 7 = 9."},
+      {"input": "10\n3 4 5\n", "output": "-1\n", "explanation": "No two distinct items sum to 10."}
+    ],
+    "starter_code": "import sys\n\ndef solve(target: int, prices: list[int]) -> str:\n    # Return 'i j' or '-1'\n    pass\n\nif __name__ == '__main__':\n    lines = sys.stdin.read().strip().splitlines()\n    target = int(lines[0])\n    prices = [int(x) for x in lines[1].split()]\n    print(solve(target, prices))\n",
+    "tests": {
+      "sample": [
+        {"input": "9\n2 7 11 15\n", "expected": "0 1"},
+        {"input": "10\n3 4 5\n", "expected": "-1"}
+      ],
+      "hidden": [
+        {"input": "0\n-3 4 3 90\n", "expected": "0 2"},
+        {"input": "6\n3 3 4\n", "expected": "0 1"},
+        {"input": "100\n10 20 30 40 50\n", "expected": "-1"}
+      ]
+    }
+  },
+  {
+    "slug": "compact-queue-slots",
+    "title": "Compact Active Queue Slots",
+    "difficulty": "easy",
+    "language": "python",
+    "topics": ["two-pointers", "arrays", "python"],
+    "company_tag": "Two Pointers (topic style)",
+    "statement": "A queue snapshot uses 0 to denote canceled tickets and positive integers for active ticket IDs. Move all 0 entries to the end while keeping the relative order of active ticket IDs unchanged. Print the resulting list on one line separated by single spaces.",
+    "constraints": "1 <= n <= 100000.",
+    "examples": [
+      {"input": "0 101 0 204 309\n", "output": "101 204 309 0 0\n", "explanation": "Active IDs keep their order, zeros move to the tail."},
+      {"input": "0 0\n", "output": "0 0\n", "explanation": "All entries are zero."}
+    ],
+    "starter_code": "import sys\n\ndef solve(nums: list[int]) -> list[int]:\n    # Move zeros to the end preserving order\n    pass\n\nif __name__ == '__main__':\n    nums = [int(x) for x in sys.stdin.read().strip().split()]\n    print(' '.join(str(x) for x in solve(nums)))\n",
+    "tests": {
+      "sample": [
+        {"input": "0 101 0 204 309\n", "expected": "101 204 309 0 0"},
+        {"input": "0 0\n", "expected": "0 0"}
+      ],
+      "hidden": [
+        {"input": "5 4 3 2 1\n", "expected": "5 4 3 2 1"},
+        {"input": "0 0 7 0 8\n", "expected": "7 8 0 0 0"},
+        {"input": "12\n", "expected": "12"}
+      ]
+    }
+  },
+  {
+    "slug": "peak-window-requests",
+    "title": "Peak Fixed-Window Requests",
+    "difficulty": "medium",
+    "language": "python",
+    "topics": ["sliding-window", "arrays", "python"],
+    "company_tag": "Sliding Window (topic style)",
+    "statement": "Line 1 gives window size K. Line 2 gives space-separated request counts per minute. Using a sliding window of K consecutive minutes, print the maximum total requests handled in any single window.",
+    "constraints": "1 <= K <= n <= 100000; counts are non-negative integers.",
+    "examples": [
+      {"input": "3\n2 1 5 1 3 2\n", "output": "9\n", "explanation": "Window [5, 1, 3] sums to 9."},
+      {"input": "2\n4 4 4\n", "output": "8\n", "explanation": "Every window sums to 8."}
+    ],
+    "starter_code": "import sys\n\ndef solve(k: int, counts: list[int]) -> int:\n    # Return maximum sum of any contiguous subarray of length k\n    pass\n\nif __name__ == '__main__':\n    lines = sys.stdin.read().strip().splitlines()\n    k = int(lines[0])\n    counts = [int(x) for x in lines[1].split()]\n    print(solve(k, counts))\n",
+    "tests": {
+      "sample": [
+        {"input": "3\n2 1 5 1 3 2\n", "expected": "9"},
+        {"input": "2\n4 4 4\n", "expected": "8"}
+      ],
+      "hidden": [
+        {"input": "1\n10 20 5 15\n", "expected": "20"},
+        {"input": "4\n1 2 3 4\n", "expected": "10"},
+        {"input": "3\n0 0 100 0 0\n", "expected": "100"}
+      ]
+    }
+  },
+  {
+    "slug": "longest-unique-stream",
+    "title": "Longest Unique Token Streak",
+    "difficulty": "medium",
+    "language": "python",
+    "topics": ["sliding-window", "hash-maps", "strings", "python"],
+    "company_tag": "Sliding Window (topic style)",
+    "statement": "Read a single line of lowercase letters (no spaces) representing packet tokens. Print the length of the longest contiguous substring containing no repeated characters.",
+    "constraints": "1 <= len(s) <= 200000.",
+    "examples": [
+      {"input": "abcbdeaf\n", "output": "6\n", "explanation": "'cbdeaf' has 6 distinct characters."},
+      {"input": "aaaa\n", "output": "1\n", "explanation": "Only single-character windows are unique."}
+    ],
+    "starter_code": "import sys\n\ndef solve(s: str) -> int:\n    # Return length of longest substring without repeating characters\n    pass\n\nif __name__ == '__main__':\n    s = sys.stdin.read().strip()\n    print(solve(s))\n",
+    "tests": {
+      "sample": [
+        {"input": "abcbdeaf\n", "expected": "6"},
+        {"input": "aaaa\n", "expected": "1"}
+      ],
+      "hidden": [
+        {"input": "abcdef\n", "expected": "6"},
+        {"input": "pwwkew\n", "expected": "3"},
+        {"input": "dvdf\n", "expected": "3"}
+      ]
+    }
+  },
+  {
+    "slug": "merge-maintenance-windows",
+    "title": "Merge Maintenance Windows",
+    "difficulty": "medium",
+    "language": "python",
+    "topics": ["sorting", "intervals", "arrays", "python"],
+    "company_tag": "Sorting & Intervals (topic style)",
+    "statement": "Line 1 gives integer M (number of intervals). Each of the next M lines contains two integers `start end` (start <= end). Merge all overlapping or touching intervals (end >= next_start) and print each merged interval on its own line sorted by start.",
+    "constraints": "1 <= M <= 50000.",
+    "examples": [
+      {"input": "4\n1 3\n2 6\n8 10\n10 12\n", "output": "1 6\n8 12\n", "explanation": "[1,3] overlaps [2,6], and [8,10] touches [10,12]."},
+      {"input": "2\n5 7\n1 2\n", "output": "1 2\n5 7\n", "explanation": "Disjoint intervals sorted by start."}
+    ],
+    "starter_code": "import sys\n\ndef solve(intervals: list[tuple[int, int]]) -> list[tuple[int, int]]:\n    # Merge overlapping or touching intervals\n    pass\n\nif __name__ == '__main__':\n    lines = sys.stdin.read().strip().splitlines()\n    m = int(lines[0])\n    intervals = [tuple(map(int, lines[i + 1].split())) for i in range(m)]\n    for s, e in solve(intervals):\n        print(f'{s} {e}')\n",
+    "tests": {
+      "sample": [
+        {"input": "4\n1 3\n2 6\n8 10\n10 12\n", "expected": "1 6\n8 12"},
+        {"input": "2\n5 7\n1 2\n", "expected": "1 2\n5 7"}
+      ],
+      "hidden": [
+        {"input": "3\n1 10\n2 3\n4 8\n", "expected": "1 10"},
+        {"input": "1\n0 0\n", "expected": "0 0"},
+        {"input": "3\n6 8\n1 4\n3 6\n", "expected": "1 8"}
+      ]
+    }
+  },
+  {
+    "slug": "balanced-template-tags",
+    "title": "Validate Nested Template Brackets",
+    "difficulty": "easy",
+    "language": "python",
+    "topics": ["stack", "strings", "python"],
+    "company_tag": "Stack & Queue (topic style)",
+    "statement": "Read one line containing brackets from `()[]{}` (ignore any other characters). Print VALID if all brackets are properly opened and closed in LIFO order, otherwise print INVALID.",
+    "constraints": "0 <= len(line) <= 100000.",
+    "examples": [
+      {"input": "{[a+(b*c)]}\n", "output": "VALID\n", "explanation": "Brackets nest and close cleanly."},
+      {"input": "([)]\n", "output": "INVALID\n", "explanation": "Closing ')' appears before '[' is closed."}
+    ],
+    "starter_code": "import sys\n\ndef solve(text: str) -> str:\n    # Return 'VALID' or 'INVALID'\n    pass\n\nif __name__ == '__main__':\n    text = sys.stdin.read()\n    print(solve(text))\n",
+    "tests": {
+      "sample": [
+        {"input": "{[a+(b*c)]}\n", "expected": "VALID"},
+        {"input": "([)]\n", "expected": "INVALID"}
+      ],
+      "hidden": [
+        {"input": "hello world\n", "expected": "VALID"},
+        {"input": "(((()\n", "expected": "INVALID"},
+        {"input": "[]{}()\n", "expected": "VALID"},
+        {"input": "]\n", "expected": "INVALID"}
+      ]
+    }
+  },
+  {
+    "slug": "next-warmer-reading",
+    "title": "Days Until Higher Sensor Reading",
+    "difficulty": "medium",
+    "language": "python",
+    "topics": ["stack", "arrays", "python"],
+    "company_tag": "Monotonic Stack (topic style)",
+    "statement": "Given space-separated daily peak temperatures on one line, output for each day how many days you must wait until a strictly higher temperature appears. If no future day is warmer, output 0 for that day.",
+    "constraints": "1 <= n <= 100000.",
+    "examples": [
+      {"input": "30 31 28 29 35 27\n", "output": "1 3 1 1 0 0\n", "explanation": "Day 0 waits 1 day (31), day 1 waits 3 days (35), etc."},
+      {"input": "40 35 30\n", "output": "0 0 0\n", "explanation": "Strictly decreasing readings."}
+    ],
+    "starter_code": "import sys\n\ndef solve(temps: list[int]) -> list[int]:\n    # Use a monotonic stack\n    pass\n\nif __name__ == '__main__':\n    temps = [int(x) for x in sys.stdin.read().strip().split()]\n    print(' '.join(str(x) for x in solve(temps)))\n",
+    "tests": {
+      "sample": [
+        {"input": "30 31 28 29 35 27\n", "expected": "1 3 1 1 0 0"},
+        {"input": "40 35 30\n", "expected": "0 0 0"}
+      ],
+      "hidden": [
+        {"input": "20 20 21\n", "expected": "2 1 0"},
+        {"input": "10\n", "expected": "0"},
+        {"input": "1 2 3 4 5\n", "expected": "1 1 1 1 0"}
+      ]
+    }
+  },
+  {
+    "slug": "count-nested-folder-files",
+    "title": "Recursive Branch Sum",
+    "difficulty": "medium",
+    "language": "python",
+    "topics": ["recursion", "trees", "python"],
+    "company_tag": "Recursion (topic style)",
+    "statement": "A folder tree is encoded in nested JSON array format, e.g. `[2, [3, [5]], 4]`, where each integer represents a file size in MB and each nested list represents a subfolder. Print the total size of all files whose nesting depth is >= D. Input line 1 is integer D (root list has depth 1), line 2 is the JSON array.",
+    "constraints": "1 <= D <= 50; total integers <= 10000.",
+    "examples": [
+      {"input": "2\n[2, [3, [5]], 4]\n", "output": "8\n", "explanation": "3 is at depth 2 and 5 is at depth 3; 3 + 5 = 8."},
+      {"input": "1\n[1, [2, 3]]\n", "output": "6\n", "explanation": "All files have depth >= 1."}
+    ],
+    "starter_code": "import json\nimport sys\n\ndef solve(node, depth: int, min_depth: int) -> int:\n    # Recursively sum integers at depth >= min_depth\n    pass\n\nif __name__ == '__main__':\n    lines = sys.stdin.read().strip().splitlines()\n    min_depth = int(lines[0])\n    tree = json.loads(lines[1])\n    print(solve(tree, 1, min_depth))\n",
+    "tests": {
+      "sample": [
+        {"input": "2\n[2, [3, [5]], 4]\n", "expected": "8"},
+        {"input": "1\n[1, [2, 3]]\n", "expected": "6"}
+      ],
+      "hidden": [
+        {"input": "4\n[1, [2, [3]]]\n", "expected": "0"},
+        {"input": "2\n[]\n", "expected": "0"},
+        {"input": "3\n[[10], [[20, [30]]]]\n", "expected": "50"}
+      ]
+    }
+  },
+  {
+    "slug": "min-coin-stamps",
+    "title": "Fewest Stamps for Postage",
+    "difficulty": "medium",
+    "language": "python",
+    "topics": ["dp", "dynamic-programming", "python"],
+    "company_tag": "Dynamic Programming (topic style)",
+    "statement": "Line 1 gives a target postage amount T. Line 2 gives available stamp denominations (space-separated positive integers, unlimited supply). Print the minimum number of stamps needed to make exactly T, or -1 if impossible.",
+    "constraints": "0 <= T <= 10000; 1 <= number of denominations <= 100.",
+    "examples": [
+      {"input": "11\n1 5 6\n", "output": "2\n", "explanation": "5 + 6 = 11 uses 2 stamps."},
+      {"input": "3\n2 4\n", "output": "-1\n", "explanation": "Cannot form odd amount 3 from even stamps."}
+    ],
+    "starter_code": "import sys\n\ndef solve(target: int, coins: list[int]) -> int:\n    # Classic unbounded DP: return minimum coins or -1\n    pass\n\nif __name__ == '__main__':\n    lines = sys.stdin.read().strip().splitlines()\n    target = int(lines[0])\n    coins = [int(x) for x in lines[1].split()]\n    print(solve(target, coins))\n",
+    "tests": {
+      "sample": [
+        {"input": "11\n1 5 6\n", "expected": "2"},
+        {"input": "3\n2 4\n", "expected": "-1"}
+      ],
+      "hidden": [
+        {"input": "0\n1 5\n", "expected": "0"},
+        {"input": "27\n2 5 10\n", "expected": "4"},
+        {"input": "7\n5 3\n", "expected": "-1"}
+      ]
+    }
+  },
+  {
+    "slug": "sql-department-spend",
+    "title": "SQL: Department Payroll Totals",
+    "difficulty": "easy",
+    "language": "sql",
+    "topics": ["sql", "postgresql", "data-analytics", "data-engineering"],
+    "company_tag": "SQL Aggregation (topic style)",
+    "statement": "Table `employees(id INT, name TEXT, dept TEXT, salary INT)`. Write a SQL query returning `(dept, total_salary)` for each department whose total salary is **strictly greater than 120000**, ordered by `total_salary DESC`.",
+    "constraints": "SQLite-compatible SQL. Column aliases must match `dept, total_salary`.",
+    "examples": [
+      {"input": "Table: employees (5 rows across Data, Web, Ops)", "output": "[('Data', 190000), ('Web', 140000)]", "explanation": "Ops totals 90000 so it is excluded."}
+    ],
+    "starter_code": "-- Return dept and total_salary for departments with total_salary > 120000\nSELECT dept, SUM(salary) AS total_salary\nFROM employees\n\n",
+    "tests": {
+      "schema_sql": "CREATE TABLE employees (id INT, name TEXT, dept TEXT, salary INT);",
+      "sample": [
+        {
+          "seed_sql": "INSERT INTO employees VALUES (1,'Ananya','Data',95000),(2,'Rohan','Data',95000),(3,'Meera','Web',70000),(4,'Kabir','Web',70000),(5,'Dev','Ops',90000);",
+          "expected_rows": [["Data", 190000], ["Web", 140000]]
+        }
+      ],
+      "hidden": [
+        {
+          "seed_sql": "INSERT INTO employees VALUES (1,'A','AI',120000),(2,'B','ML',120001),(3,'C','QA',60000),(4,'D','QA',70000);",
+          "expected_rows": [["QA", 130000], ["ML", 120001]]
+        }
+      ]
+    }
+  },
+  {
+    "slug": "sql-repeat-customers",
+    "title": "SQL: Repeat Order Customers",
+    "difficulty": "easy",
+    "language": "sql",
+    "topics": ["sql", "data-analytics", "etl", "data-engineering"],
+    "company_tag": "SQL Joins (topic style)",
+    "statement": "Tables `customers(id INT, name TEXT)` and `orders(id INT, customer_id INT, amount INT)`. Return `(name, order_count)` for customers with **at least 2 orders**, ordered by `order_count DESC, name ASC`.",
+    "constraints": "SQLite-compatible SQL. Use exact column order `(name, order_count)`.",
+    "examples": [
+      {"input": "3 customers, 5 orders", "output": "[('Asha', 2), ('Vikram', 2)]", "explanation": "Customers with 1 or 0 orders are excluded."}
+    ],
+    "starter_code": "SELECT c.name, COUNT(o.id) AS order_count\nFROM customers c\nJOIN orders o ON c.id = o.customer_id\n\n",
+    "tests": {
+      "schema_sql": "CREATE TABLE customers (id INT, name TEXT); CREATE TABLE orders (id INT, customer_id INT, amount INT);",
+      "sample": [
+        {
+          "seed_sql": "INSERT INTO customers VALUES (1,'Asha'),(2,'Vikram'),(3,'Neha'); INSERT INTO orders VALUES (10,1,200),(11,1,300),(12,2,150),(13,2,450),(14,3,900);",
+          "expected_rows": [["Asha", 2], ["Vikram", 2]]
+        }
+      ],
+      "hidden": [
+        {
+          "seed_sql": "INSERT INTO customers VALUES (1,'Zoya'),(2,'Arjun'),(3,'Diya'); INSERT INTO orders VALUES (1,2,100),(2,2,200),(3,2,300),(4,1,50),(5,1,60);",
+          "expected_rows": [["Arjun", 3], ["Zoya", 2]]
+        }
+      ]
+    }
+  },
+  {
+    "slug": "sql-top-earner-per-team",
+    "title": "SQL: Highest Paid Member per Team",
+    "difficulty": "medium",
+    "language": "sql",
+    "topics": ["sql", "window-functions", "data-science", "data-engineering", "postgresql"],
+    "company_tag": "SQL Window Functions (topic style)",
+    "statement": "Table `staff(id INT, name TEXT, team TEXT, pay INT)`. Write a SQL query returning `(team, name, pay)` for the **highest-paid member in each team** (if tied on pay, pick the alphabetically first `name`), ordered by `team ASC`.",
+    "constraints": "SQLite 3.25+ supports window functions (`ROW_NUMBER() OVER (...)`).",
+    "examples": [
+      {"input": "Teams Core and Data", "output": "[('Core', 'Isha', 140), ('Data', 'Kiran', 160)]", "explanation": "One top row per team."}
+    ],
+    "starter_code": "WITH ranked AS (\n  SELECT team, name, pay,\n         ROW_NUMBER() OVER (PARTITION BY team ORDER BY pay DESC, name ASC) AS rn\n  FROM staff\n)\nSELECT team, name, pay\nFROM ranked\n\n",
+    "tests": {
+      "schema_sql": "CREATE TABLE staff (id INT, name TEXT, team TEXT, pay INT);",
+      "sample": [
+        {
+          "seed_sql": "INSERT INTO staff VALUES (1,'Isha','Core',140),(2,'Om','Core',120),(3,'Kiran','Data',160),(4,'Raj','Data',150);",
+          "expected_rows": [["Core", "Isha", 140], ["Data", "Kiran", 160]]
+        }
+      ],
+      "hidden": [
+        {
+          "seed_sql": "INSERT INTO staff VALUES (1,'Mira','AI',180),(2,'Amit','AI',180),(3,'Sam','Ops',95);",
+          "expected_rows": [["AI", "Amit", 180], ["Ops", "Sam", 95]]
+        }
+      ]
+    }
+  }
+]

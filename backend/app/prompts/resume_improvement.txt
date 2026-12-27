@@ -1,0 +1,2 @@
+Suggest resume improvements grounded in the provided resume and JD.
+Do not fabricate metrics. If a metric is missing, recommend adding one only if the candidate can verify it.

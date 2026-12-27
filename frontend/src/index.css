@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #f6f8fb;
+  --sheet: #ffffff;
+  --ink: #16233b;
+  --ink-muted: #4b5d7a;
+  --rule: #d5e0ee;
+  --rule-strong: #b8c9df;
+  --margin-red: #d45b5b;
+  --blue-ink: #1f4f8f;
+  --blue-wash: #ebf2fb;
+  --ok-ink: #1f6a45;
+  --ok-wash: #eaf6f0;
+  --warn-ink: #8a5308;
+  --warn-wash: #fdf4e3;
+  --err-ink: #9d2929;
+  --err-wash: #fdeeee;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+@layer components {
+  /* Subtle ruled-notebook paper lines */
+  .notebook-paper {
+    background-color: var(--paper);
+    background-image: linear-gradient(to bottom, transparent 31px, rgba(190, 208, 232, 0.34) 32px);
+    background-size: 100% 32px;
+  }
+
+  /* Handwriting font used sparingly for margin notes, hints, and empty states */
+  .margin-note {
+    font-family: "Caveat", "Bradley Hand", "Segoe Script", cursive;
+    color: #5b6e8c;
+    letter-spacing: 0.01em;
+  }
+
+  /* Red notebook margin rule on desktop pages */
+  .margin-line {
+    border-left: 2px solid rgba(212, 91, 91, 0.45);
+  }
+
+  /* Flat ruled panel */
+  .panel {
+    background: var(--sheet);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+  }
+
+  .panel-subtle {
+    background: #fafcff;
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+  }
+
+  .btn-primary {
+    background: var(--blue-ink);
+    color: #ffffff;
+    border: 1px solid var(--blue-ink);
+    border-radius: 5px;
+    font-weight: 500;
+    transition: background-color 120ms ease;
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    background: #173d70;
+  }
+
+  .btn-primary:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .btn-secondary {
+    background: var(--sheet);
+    color: var(--ink);
+    border: 1px solid var(--rule-strong);
+    border-radius: 5px;
+    font-weight: 500;
+    transition: background-color 120ms ease, border-color 120ms ease;
+  }
+
+  .btn-secondary:hover:not(:disabled) {
+    background: var(--blue-wash);
+    border-color: var(--blue-ink);
+  }
+
+  .field-input {
+    width: 100%;
+    background: var(--sheet);
+    color: var(--ink);
+    border: 1px solid var(--rule-strong);
+    border-radius: 5px;
+    padding: 0.5rem 0.7rem;
+    font-size: 0.875rem;
+  }
+
+  .field-input:focus {
+    outline: 2px solid rgba(31, 79, 143, 0.25);
+    border-color: var(--blue-ink);
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--blue-ink);
+  outline-offset: 2px;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  .notebook-paper {
+    background: #ffffff;
+  }
+}

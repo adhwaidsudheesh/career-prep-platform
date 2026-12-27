@@ -1,0 +1,258 @@
+{
+  "Software Engineering": {
+    "summary": "Core computer science fundamentals, clean modular coding, backend/API fluency, testing, and system design.",
+    "stages": {
+      "Foundations": {
+        "focus": "One primary language, Git hygiene, Linux basics, and core data structures.",
+        "skills": ["Python", "Java", "Git", "Linux", "Algorithms", "SQL"],
+        "projects": ["CLI task manager with file persistence, clean README, and unit tests"],
+        "docs": [
+          {"label": "Python Official Docs", "url": "https://docs.python.org/3/"},
+          {"label": "Git Official Documentation", "url": "https://git-scm.com/doc"}
+        ]
+      },
+      "Core skills": {
+        "focus": "REST APIs, databases, automated testing, and Docker containers.",
+        "skills": ["REST", "PostgreSQL", "Test Automation", "Docker", "CI/CD", "Operating Systems"],
+        "projects": ["CRUD REST API backed by PostgreSQL with pytest/JUnit tests and a GitHub Actions pipeline"],
+        "docs": [
+          {"label": "PostgreSQL Documentation", "url": "https://www.postgresql.org/docs/"},
+          {"label": "Docker Docs", "url": "https://docs.docker.com/"}
+        ]
+      },
+      "Projects": {
+        "focus": "Build two end-to-end projects showing debugging, tradeoffs, and clear outcomes.",
+        "skills": ["FastAPI", "Redis", "System Design"],
+        "projects": ["URL shortener or rate-limited API service with caching, metrics, and Docker Compose"],
+        "docs": [
+          {"label": "FastAPI Documentation", "url": "https://fastapi.tiangolo.com/"}
+        ]
+      },
+      "Interview prep": {
+        "focus": "DSA patterns, SQL queries, project deep-dives, and STAR behavioral stories.",
+        "skills": ["Communication", "Problem Solving"],
+        "projects": ["Write a 1-page architecture & tradeoff note for your best project"],
+        "docs": []
+      },
+      "Advanced": {
+        "focus": "Distributed systems, cloud basics, observability, and performance profiling.",
+        "skills": ["AWS", "Kubernetes", "Microservices", "Prometheus"],
+        "projects": ["Deploy a multi-service demo with health checks, structured logs, and load test benchmarks"],
+        "docs": [
+          {"label": "Kubernetes Documentation", "url": "https://kubernetes.io/docs/"}
+        ]
+      }
+    }
+  },
+  "DevOps": {
+    "summary": "Linux automation, containers, CI/CD pipelines, Infrastructure as Code, Kubernetes, and observability.",
+    "stages": {
+      "Foundations": {
+        "focus": "Comfortable Linux shell, Git workflows, networking fundamentals, and scripting.",
+        "skills": ["Linux", "Bash", "Git", "Networking", "Python"],
+        "projects": ["Automated log-rotation and disk-alert Bash script with dry-run mode"],
+        "docs": [
+          {"label": "Git Official Documentation", "url": "https://git-scm.com/doc"}
+        ]
+      },
+      "Core skills": {
+        "focus": "Containerize services, automate CI/CD, and learn one major cloud provider.",
+        "skills": ["Docker", "CI/CD", "AWS", "Nginx", "Automation"],
+        "projects": ["Multi-stage Docker image + GitHub Actions pipeline running tests and security checks"],
+        "docs": [
+          {"label": "Docker Docs", "url": "https://docs.docker.com/"}
+        ]
+      },
+      "Projects": {
+        "focus": "Infrastructure as Code and repeatable local Kubernetes deployments.",
+        "skills": ["Terraform", "Kubernetes", "Ansible", "IAM"],
+        "projects": ["Terraform module defining VPC + storage (plan validated) and local k8s deployment manifest"],
+        "docs": [
+          {"label": "Kubernetes Documentation", "url": "https://kubernetes.io/docs/"}
+        ]
+      },
+      "Interview prep": {
+        "focus": "Troubleshooting scenarios, incident response, rollback strategies, and least-privilege IAM.",
+        "skills": ["Problem Solving", "Communication"],
+        "projects": ["Document a post-mortem for a simulated outage you debugged locally"],
+        "docs": []
+      },
+      "Advanced": {
+        "focus": "Metrics, tracing, SLOs, multi-cloud readiness, and cost control.",
+        "skills": ["Prometheus", "Grafana", "Azure", "GCP", "Cryptography"],
+        "projects": ["Prometheus + Grafana RED dashboard scraping a containerized FastAPI app"],
+        "docs": []
+      }
+    }
+  },
+  "Data Engineering": {
+    "summary": "Reliable SQL modeling, batch ETL/ELT pipelines, orchestration, cloud warehouses, and distributed processing.",
+    "stages": {
+      "Foundations": {
+        "focus": "Strong SQL (joins, CTEs, window functions), Python data handling, and Git.",
+        "skills": ["SQL", "Python", "Git", "Linux", "Database Design"],
+        "projects": ["Normalized relational schema with window-function analytics query pack"],
+        "docs": [
+          {"label": "PostgreSQL Documentation", "url": "https://www.postgresql.org/docs/"},
+          {"label": "Python Official Docs", "url": "https://docs.python.org/3/"}
+        ]
+      },
+      "Core skills": {
+        "focus": "Batch ETL pipelines, Pandas cleaning, Docker, and cloud storage basics.",
+        "skills": ["Pandas", "ETL", "Docker", "PostgreSQL", "AWS"],
+        "projects": ["Idempotent CSV-to-Postgres ETL script with schema checks and structured logging"],
+        "docs": [
+          {"label": "Docker Docs", "url": "https://docs.docker.com/"}
+        ]
+      },
+      "Projects": {
+        "focus": "Orchestrated warehouse pipeline using Airflow, dbt, and a cloud data warehouse.",
+        "skills": ["Airflow", "dbt", "Snowflake", "CI/CD"],
+        "projects": ["Daily Airflow DAG loading raw files into a warehouse and running dbt Bronze/Silver/Gold tests"],
+        "docs": [
+          {"label": "Apache Airflow Docs", "url": "https://airflow.apache.org/docs/"},
+          {"label": "dbt Documentation", "url": "https://docs.getdbt.com/"}
+        ]
+      },
+      "Interview prep": {
+        "focus": "SQL window functions, pipeline idempotency, partitioning, and data-quality debugging.",
+        "skills": ["Algorithms", "Communication", "Problem Solving"],
+        "projects": ["Write a data-quality checklist covering duplicates, null keys, and late-arriving data"],
+        "docs": []
+      },
+      "Advanced": {
+        "focus": "Distributed processing, streaming ingestion, and ML/AI data readiness.",
+        "skills": ["Spark", "Kafka", "Terraform", "Azure", "GCP"],
+        "projects": ["PySpark batch aggregation benchmark comparing partitioning strategies"],
+        "docs": []
+      }
+    }
+  },
+  "Full Stack": {
+    "summary": "Accessible frontend UIs, typed backend APIs, relational databases, authentication, testing, and deployment.",
+    "stages": {
+      "Foundations": {
+        "focus": "Semantic HTML/CSS, modern JavaScript, TypeScript, and Git.",
+        "skills": ["HTML/CSS", "JavaScript", "TypeScript", "Git", "SQL"],
+        "projects": ["Responsive, keyboard-accessible portfolio and form validation app"],
+        "docs": [
+          {"label": "MDN Web Docs", "url": "https://developer.mozilla.org/en-US/docs/Web"}
+        ]
+      },
+      "Core skills": {
+        "focus": "React UI state, REST API backend, PostgreSQL schema design, and authentication.",
+        "skills": ["React", "Node.js", "REST", "PostgreSQL", "IAM"],
+        "projects": ["Authenticated task/job tracker with React, typed REST API, and hashed-password login"],
+        "docs": [
+          {"label": "React Official Docs", "url": "https://react.dev/"}
+        ]
+      },
+      "Projects": {
+        "focus": "Production polish: testing, containers, CI checks, and one alternative backend stack.",
+        "skills": ["FastAPI", "Docker", "CI/CD", "Playwright", "Accessibility"],
+        "projects": ["Docker Compose full-stack app with unit tests, E2E smoke test, and GitHub Actions build"],
+        "docs": [
+          {"label": "FastAPI Documentation", "url": "https://fastapi.tiangolo.com/"},
+          {"label": "Docker Docs", "url": "https://docs.docker.com/"}
+        ]
+      },
+      "Interview prep": {
+        "focus": "Frontend rendering lifecycle, API design, SQL indexing, and debugging full-stack bugs.",
+        "skills": ["Algorithms", "Communication", "Problem Solving"],
+        "projects": ["Document how auth, caching, and error states flow end-to-end in your app"],
+        "docs": []
+      },
+      "Advanced": {
+        "focus": "Caching, GraphQL, cloud deployment, and performance tuning.",
+        "skills": ["Redis", "GraphQL", "AWS", "System Design", "Microservices"],
+        "projects": ["Add Redis caching and compare p95 response latency before/after"],
+        "docs": []
+      }
+    }
+  },
+  "Security": {
+    "summary": "Networking and Linux fundamentals, OWASP app security, IAM, SIEM monitoring, and cloud security basics.",
+    "stages": {
+      "Foundations": {
+        "focus": "TCP/IP networking, Linux permissions, scripting, and Git.",
+        "skills": ["Networking", "Linux", "Bash", "Python", "Git"],
+        "projects": ["Packet-capture walkthrough analyzing DNS, HTTP, and TLS traffic locally"],
+        "docs": [
+          {"label": "Python Official Docs", "url": "https://docs.python.org/3/"}
+        ]
+      },
+      "Core skills": {
+        "focus": "Web vulnerabilities (OWASP Top 10), IAM, hashing/encryption, and SQL basics.",
+        "skills": ["OWASP", "IAM", "Cryptography", "REST", "SQL"],
+        "projects": ["Authorized security audit checklist run on a local intentionally-vulnerable demo app"],
+        "docs": []
+      },
+      "Projects": {
+        "focus": "Log analysis, detection engineering, and container/cloud hardening.",
+        "skills": ["SIEM", "Docker", "AWS", "CI/CD"],
+        "projects": ["Auth-log anomaly detection script with triage notes and severity mapping"],
+        "docs": [
+          {"label": "Docker Docs", "url": "https://docs.docker.com/"}
+        ]
+      },
+      "Interview prep": {
+        "focus": "Incident triage lifecycle, threat modeling, SQLi/XSS/CSRF defenses, and clear reporting.",
+        "skills": ["Communication", "Problem Solving"],
+        "projects": ["Write a concise vulnerability report with reproduction steps and concrete fixes"],
+        "docs": []
+      },
+      "Advanced": {
+        "focus": "Authorized penetration testing labs, Kubernetes RBAC, and infrastructure security.",
+        "skills": ["Penetration Testing", "Kubernetes", "Terraform", "Azure", "GCP"],
+        "projects": ["Hardened Terraform + IAM policy review with least-privilege checks"],
+        "docs": [
+          {"label": "Kubernetes Documentation", "url": "https://kubernetes.io/docs/"}
+        ]
+      }
+    }
+  },
+  "Backend": {
+    "summary": "Robust REST/GraphQL APIs, relational data modeling, authentication, caching, testing, and distributed systems.",
+    "stages": {
+      "Foundations": {
+        "focus": "Master one backend language, SQL fundamentals, Git, and core algorithms.",
+        "skills": ["Python", "Java", "SQL", "Git", "Algorithms"],
+        "projects": ["Typed CLI and SQL query pack covering joins, indexes, and transactions"],
+        "docs": [
+          {"label": "Python Official Docs", "url": "https://docs.python.org/3/"},
+          {"label": "PostgreSQL Documentation", "url": "https://www.postgresql.org/docs/"}
+        ]
+      },
+      "Core skills": {
+        "focus": "API frameworks, schema design, auth security, and automated tests.",
+        "skills": ["REST", "FastAPI", "Spring", "PostgreSQL", "IAM", "Test Automation"],
+        "projects": ["Versioned REST API with JWT auth, pagination, migrations, and integration tests"],
+        "docs": [
+          {"label": "FastAPI Documentation", "url": "https://fastapi.tiangolo.com/"}
+        ]
+      },
+      "Projects": {
+        "focus": "Containerization, caching, async jobs, and CI pipelines.",
+        "skills": ["Docker", "Redis", "CI/CD", "Database Design"],
+        "projects": ["Rate-limited booking or inventory API backed by PostgreSQL + Redis in Docker Compose"],
+        "docs": [
+          {"label": "Docker Docs", "url": "https://docs.docker.com/"}
+        ]
+      },
+      "Interview prep": {
+        "focus": "Concurrency, EXPLAIN plans, idempotency, system design, and behavioral stories.",
+        "skills": ["Operating Systems", "System Design", "Communication", "Problem Solving"],
+        "projects": ["Write a 1-page design doc covering bottlenecks, failure modes, and monitoring"],
+        "docs": []
+      },
+      "Advanced": {
+        "focus": "Message queues, cloud deployment, Kubernetes, and observability.",
+        "skills": ["Kafka", "Microservices", "AWS", "Kubernetes", "Prometheus", "GraphQL"],
+        "projects": ["Event-driven worker queue demo with retries, dead-letter handling, and metrics"],
+        "docs": [
+          {"label": "Kubernetes Documentation", "url": "https://kubernetes.io/docs/"}
+        ]
+      }
+    }
+  }
+}
